@@ -3,7 +3,6 @@ package op.valorantwikibackend.service;
 import op.valorantwikibackend.model.User;
 import op.valorantwikibackend.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -11,16 +10,15 @@ public class UserService {
     @Autowired
     private UserRepository userRepository;
 
-    @Autowired
-    private BCryptPasswordEncoder passwordEncoder;
-
     public User registerUser(User user) {
-        // 加密密码
-        user.setPassword(passwordEncoder.encode(user.getPassword()));
         return userRepository.save(user);
     }
 
     public User findByUsername(String username) {
         return userRepository.findByUsername(username);
+    }
+
+    public boolean checkPassword(User user, String password) {
+        return user.getPassword().equals(password);
     }
 }

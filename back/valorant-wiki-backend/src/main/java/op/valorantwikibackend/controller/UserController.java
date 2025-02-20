@@ -17,7 +17,12 @@ public class UserController {
     }
 
     @PostMapping("/login")
-    public User loginUser(@RequestBody User user) {
-        return userService.findByUsername(user.getUsername());
+    public String loginUser(@RequestBody User user) {
+        User existingUser = userService.findByUsername(user.getUsername());
+        if (existingUser != null && userService.checkPassword(existingUser, user.getPassword())) {
+            return "登录成功";
+        } else {
+            return "登录失败：用户名或密码错误";
+        }
     }
 }
