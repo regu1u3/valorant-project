@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>武器数据 - 无畏契约 Wiki</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #0f1923 0%, #ff4655 100%);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            background-color: #ff4655;
+            padding: 1rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            width: 100%;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ececec;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 2rem;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .header p {
+            color: #666;
+        }
+
+        .weapon-types {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .type-btn {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 5px;
+            background: #ff4655;
+            color: white;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .type-btn:hover {
+            background: #e6404d;
+        }
+
+        .weapon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .weapon-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .weapon-info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .stat-label {
+            color: #666;
+            font-weight: bold;
+        }
+
+        .stat-value {
+            color: #333;
+        }
+
+        .footer {
+            background-color: #333;
+            color: white;
+            padding: 2rem 0;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            width: 100%;
+            padding: 0 2rem;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .weapon-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .weapon-types {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">无畏契约 Wiki</a>
+            <div class="nav-links">
+                <a href="index.html">首页</a>
+                <a href="skins.html">皮肤图鉴</a>
+                <a href="data.index.html">武器数据</a>
+                <a href="login.html">登录</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="header">
+            <h1>武器数据库</h1>
+            <p>查看所有武器的详细数据和参数</p>
+        </div>
+
+        <div class="weapon-types">
+            <button class="type-btn">手枪</button>
+            <button class="type-btn">冲锋枪</button>
+            <button class="type-btn">步枪</button>
+            <button class="type-btn">狙击枪</button>
+            <button class="type-btn">机枪</button>
+        </div>
+
+        <div class="weapon-grid">
+            <div class="weapon-card">
+                <h3>标配</h3>
+                <div class="weapon-info">
+                    <div class="stat-item">
+                        <span class="stat-label">伤害：</span>
+                        <span class="stat-value">35</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">射速：</span>
+                        <span class="stat-value">600</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">弹容量：</span>
+                        <span class="stat-value">30</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">精准度：</span>
+                        <span class="stat-value">85%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="weapon-card">
+                <h3>短炮</h3>
+                <div class="weapon-info">
+                    <div class="stat-item">
+                        <span class="stat-label">伤害：</span>
+                        <span class="stat-value">40</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">射速：</span>
+                        <span class="stat-value">450</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">弹容量：</span>
+                        <span class="stat-value">12</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">精准度：</span>
+                        <span class="stat-value">75%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="weapon-card">
+                <h3>狂怒</h3>
+                <div class="weapon-info">
+                    <div class="stat-item">
+                        <span class="stat-label">伤害：</span>
+                        <span class="stat-value">25</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">射速：</span>
+                        <span class="stat-value">800</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">弹容量：</span>
+                        <span class="stat-value">20</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">精准度：</span>
+                        <span class="stat-value">70%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="weapon-card">
+                <h3>鬼魅</h3>
+                <div class="weapon-info">
+                    <div class="stat-item">
+                        <span class="stat-label">伤害：</span>
+                        <span class="stat-value">30</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">射速：</span>
+                        <span class="stat-value">400</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">弹容量：</span>
+                        <span class="stat-value">15</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">精准度：</span>
+                        <span class="stat-value">90%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="weapon-card">
+                <h3>正义</h3>
+                <div class="weapon-info">
+                    <div class="stat-item">
+                        <span class="stat-label">伤害：</span>
+                        <span class="stat-value">45</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">射速：</span>
+                        <span class="stat-value">350</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">弹容量：</span>
+                        <span class="stat-value">8</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">精准度：</span>
+                        <span class="stat-value">88%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2023 无畏契约 Wiki. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

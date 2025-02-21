@@ -275,126 +275,130 @@
             document.getElementById('loginForm').style.display = 'block';
         });
 
- // 注册表单验证和提交
-document.getElementById('registerForm').addEventListener('submit', function(e) {
-    e.preventDefault();
-    
-    const username = document.getElementById('registerUsername').value;
-    const password = document.getElementById('registerPassword').value;
-    const confirmPassword = document.getElementById('confirmPassword').value;
-    const usernameError = document.getElementById('registerUsernameError');
-    const passwordError = document.getElementById('registerPasswordError');
-    const confirmPasswordError = document.getElementById('confirmPasswordError');
-    
-    // 重置错误提示
-    usernameError.style.display = 'none';
-    passwordError.style.display = 'none';
-    confirmPasswordError.style.display = 'none';
-    
-    let hasError = false;
-    
-    if (!username) {
-        usernameError.style.display = 'block';
-        hasError = true;
-    }
-    
-    if (!password) {
-        passwordError.style.display = 'block';
-        hasError = true;
-    }
-    
-    if (!confirmPassword) {
-        confirmPasswordError.style.display = 'block';
-        confirmPasswordError.textContent = '请确认密码';
-        hasError = true;
-    } else if (password !== confirmPassword) {
-        confirmPasswordError.style.display = 'block';
-        confirmPasswordError.textContent = '两次输入的密码不一致';
-        hasError = true;
-    }
-    
-    if (!hasError) {
-        // 发送 POST 请求到后端
-        fetch('http://localhost:8080/api/users/register', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-                username: username,
-                password: password
-            })
-        })
-        .then(response => response.text())
-        .then(data => {
-            if (data === "注册成功") {
-                alert('注册成功！请登录');
-                document.getElementById('registerForm').style.display = 'none';
-                document.getElementById('loginForm').style.display = 'block';
-            } else {
-                alert('注册失败：服务器错误');
+        // 注册表单验证和提交
+        document.getElementById('registerForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('registerUsername').value;
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const usernameError = document.getElementById('registerUsernameError');
+            const passwordError = document.getElementById('registerPasswordError');
+            const confirmPasswordError = document.getElementById('confirmPasswordError');
+            
+            // 重置错误提示
+            usernameError.style.display = 'none';
+            passwordError.style.display = 'none';
+            confirmPasswordError.style.display = 'none';
+            
+            let hasError = false;
+            
+            if (!username) {
+                usernameError.style.display = 'block';
+                hasError = true;
             }
-        })
-        .catch(error => {
-            console.error('Error:', error);
-            alert('注册失败：服务器错误');
+            
+            if (!password) {
+                passwordError.style.display = 'block';
+                hasError = true;
+            }
+            
+            if (!confirmPassword) {
+                confirmPasswordError.style.display = 'block';
+                confirmPasswordError.textContent = '请确认密码';
+                hasError = true;
+            } else if (password !== confirmPassword) {
+                confirmPasswordError.style.display = 'block';
+                confirmPasswordError.textContent = '两次输入的密码不一致';
+                hasError = true;
+            }
+            
+            if (!hasError) {
+                try {
+                    const response = await fetch('/api/users/register', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            username,
+                            password
+                        })
+                    });
+
+                    const data = await response.json();
+
+                    if (response.ok) {
+                        alert('注册成功！请登录');
+                        document.getElementById('registerForm').style.display = 'none';
+                        document.getElementById('loginForm').style.display = 'block';
+                    } else {
+                        alert(data.message || '注册失败，请重试');
+                    }
+                } catch (error) {
+                    console.error('注册错误：', error);
+                    alert('注册失败，请检查网络连接');
+                }
+            }
         });
-    }
-});
 
         // 登录表单验证和提交
-document.getElementById('loginForm').addEventListener('submit', function(e) {
-    e.preventDefault();
-    
-    const username = document.getElementById('username').value;
-    const password = document.getElementById('password').value;
-    const usernameError = document.getElementById('usernameError');
-    const passwordError = document.getElementById('passwordError');
-    
-    // 重置错误提示
-    usernameError.style.display = 'none';
-    passwordError.style.display = 'none';
-    
-    // 简单的表单验证
-    let hasError = false;
-    
-    if (!username) {
-        usernameError.style.display = 'block';
-        hasError = true;
-    }
-    
-    if (!password) {
-        passwordError.style.display = 'block';
-        hasError = true;
-    }
-    
-    if (!hasError) {
-        // 发送 POST 请求到后端
-        fetch('http://localhost:8080/api/users/login', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-                username: username,
-                password: password
-            })
-        })
-        .then(response => response.text())
-        .then(data => {
-            if (data === "登录成功") {
-                alert('登录成功！');
-                window.location.href = 'index.html';
-            } else {
-                alert('登录失败：用户名或密码错误');
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const usernameError = document.getElementById('usernameError');
+            const passwordError = document.getElementById('passwordError');
+            
+            // 重置错误提示
+            usernameError.style.display = 'none';
+            passwordError.style.display = 'none';
+            
+            let hasError = false;
+            
+            if (!username) {
+                usernameError.style.display = 'block';
+                hasError = true;
             }
-        })
-        .catch(error => {
-            console.error('Error:', error);
-            alert('登录失败：服务器错误');
+            
+            if (!password) {
+                passwordError.style.display = 'block';
+                hasError = true;
+            }
+            
+            if (!hasError) {
+                try {
+                    const response = await fetch('/api/users/login', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            username,
+                            password,
+                            rememberMe: document.getElementById('rememberMe').checked
+                        })
+                    });
+
+                    const data = await response.json();
+
+                    if (response.ok) {
+                        // 保存token到localStorage或sessionStorage
+                        if (data.token) {
+                            localStorage.setItem('token', data.token);
+                        }
+                        alert('登录成功！');
+                        window.location.href = 'index.html';
+                    } else {
+                        alert(data.message || '登录失败，请检查用户名和密码');
+                    }
+                } catch (error) {
+                    console.error('登录错误：', error);
+                    alert('登录失败，请检查网络连接');
+                }
+            }
         });
-    }
-});
     </script>
 </body>
 </html>

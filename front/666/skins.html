@@ -126,6 +126,8 @@
             height: 200px;
             object-fit: cover;
             background-color: #f5f5f5;
+            background-size: cover;
+            background-position: center;
         }
 
         .skin-info {
@@ -185,7 +187,7 @@
             <div class="nav-links">
                 <a href="index.html">首页</a>
                 <a href="skins.html">皮肤图鉴</a>
-                <a href="#">武器数据</a>
+                <a href="data.index.html">武器数据</a>
                 <a href="login.html">登录</a>
             </div>
         </div>
@@ -202,7 +204,7 @@
 
         <div class="skins-grid">
             <div class="skin-card">
-                <div class="skin-image"></div>
+                <div class="skin-image" style="background: url('images/valorant.jpg') center/cover;"></div>
                 <div class="skin-info">
                     <div class="skin-name">标配</div>
                     <div class="skin-series">经典系列</div>
@@ -245,7 +247,8 @@
                 { name: '标配', series: '经典系列' },
                 { name: '短炮', series: '经典系列' },
                 { name: '狂怒', series: '经典系列' },
-                { name: '鬼魅', series: '经典系列' }
+                { name: '鬼魅', series: '经典系列' },
+                { name: '正义', series: '经典系列' }
             ],
             '冲锋枪': [
                 { name: '蜂刺', series: '经典系列' },
@@ -281,7 +284,7 @@
                 const skinCard = document.createElement('div');
                 skinCard.className = 'skin-card';
                 skinCard.innerHTML = `
-                    <div class="skin-image"></div>
+                    <div class="skin-image" style="background-image: url('images/valorant.jpg');"></div>
                     <div class="skin-info">
                         <div class="skin-name">${skin.name}</div>
                         <div class="skin-series">${skin.series}</div>
