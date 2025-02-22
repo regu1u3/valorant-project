@@ -72,6 +72,38 @@
             color: #ececec;
         }
 
+        .user-menu {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .user-menu-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 100%;
+            background-color: white;
+            border-radius: 4px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 0.5rem 0;
+            min-width: 120px;
+        }
+
+        .user-menu.active .user-menu-content {
+            display: block;
+        }
+
+        .user-menu-content a {
+            display: block;
+            padding: 0.5rem 1rem;
+            color: #333;
+            text-decoration: none;
+        }
+
+        .user-menu-content a:hover {
+            background-color: #f5f5f5;
+        }
+
         /* 主要内容区域样式 */
         .main-content {
             width: 100%;
@@ -180,7 +212,12 @@
                 <a href="index.html">首页</a>
                 <a href="skins.html">皮肤图鉴</a>
                 <a href="data.index.html">武器数据</a>
-                <a href="login.html">登录</a>
+                <div class="user-menu">
+                    <a href="login.html" id="loginLink">登录</a>
+                    <div class="user-menu-content">
+                        <a href="#" id="logoutLink" style="display: none;">登出</a>
+                    </div>
+                </div>
             </div>
         </div>
     </nav>
@@ -218,5 +255,51 @@
             <p>&copy; 2023 无畏契约 Wiki. All rights reserved.</p>
         </div>
     </footer>
+
+    <script>
+        // 检查用户登录状态
+        function checkLoginStatus() {
+            const username = localStorage.getItem('username');
+            const loginLink = document.getElementById('loginLink');
+            const logoutLink = document.getElementById('logoutLink');
+            const userMenu = document.querySelector('.user-menu');
+
+            if (username) {
+                loginLink.textContent = username;
+                loginLink.href = '#';
+                logoutLink.style.display = 'block';
+                
+                // 添加点击事件来切换用户菜单
+                loginLink.onclick = function(e) {
+                    e.preventDefault();
+                    userMenu.classList.toggle('active');
+                };
+            } else {
+                loginLink.textContent = '登录';
+                loginLink.href = 'login.html';
+                logoutLink.style.display = 'none';
+                loginLink.onclick = null;
+            }
+        }
+
+        // 处理登出
+        document.getElementById('logoutLink').onclick = function(e) {
+            e.preventDefault();
+            localStorage.removeItem('username');
+            document.querySelector('.user-menu').classList.remove('active');
+            checkLoginStatus();
+        };
+
+        // 点击页面其他地方关闭用户菜单
+        document.addEventListener('click', function(e) {
+            const userMenu = document.querySelector('.user-menu');
+            if (!userMenu.contains(e.target)) {
+                userMenu.classList.remove('active');
+            }
+        });
+
+        // 页面加载时检查登录状态
+        window.onload = checkLoginStatus;
+    </script>
 </body>
 </html>
