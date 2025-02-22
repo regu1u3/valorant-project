@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/users")
+@CrossOrigin(origins = "http://localhost:8080") // 允许的前端地址
 public class UserController {
     @Autowired
     private UserService userService;
@@ -25,4 +26,5 @@ public class UserController {
             return "登录失败：用户名或密码错误";
         }
     }
+
 }
