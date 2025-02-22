@@ -286,24 +286,24 @@
             const username = document.getElementById('registerUsername').value;
             const password = document.getElementById('registerPassword').value;
             const confirmPassword = document.getElementById('confirmPassword').value;
-            const usernameError = document.getElementById('registerUsernameError');
-            const passwordError = document.getElementById('registerPasswordError');
+            const registerUsernameError = document.getElementById('registerUsernameError');
+            const registerPasswordError = document.getElementById('registerPasswordError');
             const confirmPasswordError = document.getElementById('confirmPasswordError');
             
             // 重置错误提示
-            usernameError.style.display = 'none';
-            passwordError.style.display = 'none';
+            registerUsernameError.style.display = 'none';
+            registerPasswordError.style.display = 'none';
             confirmPasswordError.style.display = 'none';
             
             let hasError = false;
             
             if (!username) {
-                usernameError.style.display = 'block';
+                registerUsernameError.style.display = 'block';
                 hasError = true;
             }
             
             if (!password) {
-                passwordError.style.display = 'block';
+                registerPasswordError.style.display = 'block';
                 hasError = true;
             }
             
@@ -330,14 +330,14 @@
                         })
                     });
 
-                    const data = await response.json();
+                    const data = await response.text(); // 直接获取响应的文本内容
 
                     if (response.ok) {
-                        alert('注册成功！请登录');
+                        alert(data); // 显示后端返回的成功信息
                         document.getElementById('registerForm').style.display = 'none';
                         document.getElementById('loginForm').style.display = 'block';
                     } else {
-                        alert(data.message || '注册失败，请重试');
+                        alert(data); // 显示后端返回的错误信息
                     }
                 } catch (error) {
                     console.error('注册错误：', error);
@@ -380,22 +380,17 @@
                         },
                         body: JSON.stringify({
                             username,
-                            password,
-                            rememberMe: document.getElementById('rememberMe').checked
+                            password
                         })
                     });
 
-                    const data = await response.json();
+                    const data = await response.text(); // 直接获取响应的文本内容
 
                     if (response.ok) {
-                        // 保存token到localStorage或sessionStorage
-                        if (data.token) {
-                            localStorage.setItem('token', data.token);
-                        }
-                        alert('登录成功！');
-                        window.location.href = 'index.html';
+                        alert(data); // 显示后端返回的成功信息
+                        window.location.href = 'index.html'; // 跳转到首页
                     } else {
-                        alert(data.message || '登录失败，请检查用户名和密码');
+                        alert(data); // 显示后端返回的错误信息
                     }
                 } catch (error) {
                     console.error('登录错误：', error);
