@@ -122,6 +122,24 @@
             background-color: #ff5c69;
         }
 
+        .form-switch {
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        .form-switch a {
+            color: #ff4655;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .form-switch a:hover {
+            text-decoration: underline;
+        }
+
+        .register-form {
+            display: none;
+        }
         .footer {
             background-color: #333;
             color: white;
@@ -174,6 +192,31 @@
                 <div class="error-message" id="passwordError">请输入密码</div>
             </div>
             <button type="submit" class="submit-btn">登录</button>
+            <div class="form-switch">
+                <a href="#" id="showRegister">还没有账号？立即注册</a>
+            </div>
+        </form>
+
+        <form class="register-form" id="registerForm">
+            <div class="form-group">
+                <label for="regUsername">用户名</label>
+                <input type="text" id="regUsername" name="regUsername" required>
+                <div class="error-message" id="regUsernameError">请输入用户名</div>
+            </div>
+            <div class="form-group">
+                <label for="regPassword">密码</label>
+                <input type="password" id="regPassword" name="regPassword" required>
+                <div class="error-message" id="regPasswordError">请输入密码</div>
+            </div>
+            <div class="form-group">
+                <label for="regConfirmPassword">确认密码</label>
+                <input type="password" id="regConfirmPassword" name="regConfirmPassword" required>
+                <div class="error-message" id="regConfirmPasswordError">请确认密码</div>
+            </div>
+            <button type="submit" class="submit-btn">注册</button>
+            <div class="form-switch">
+                <a href="#" id="showLogin">已有账号？立即登录</a>
+            </div>
         </form>
     </div>
 
@@ -184,7 +227,24 @@
     </footer>
 
     <script>
-        document.getElementById('loginForm').addEventListener('submit', function(e) {
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const showRegister = document.getElementById('showRegister');
+        const showLogin = document.getElementById('showLogin');
+
+        showRegister.addEventListener('click', function(e) {
+            e.preventDefault();
+            loginForm.style.display = 'none';
+            registerForm.style.display = 'flex';
+        });
+
+        showLogin.addEventListener('click', function(e) {
+            e.preventDefault();
+            registerForm.style.display = 'none';
+            loginForm.style.display = 'flex';
+        });
+
+        loginForm.addEventListener('submit', async function(e) {
             e.preventDefault();
             
             const username = document.getElementById('username').value;
@@ -196,23 +256,120 @@
             usernameError.style.display = 'none';
             passwordError.style.display = 'none';
             
-            // 简单的表单验证
+            // 表单验证
             let hasError = false;
             
             if (!username) {
+                usernameError.textContent = '请输入用户名';
                 usernameError.style.display = 'block';
                 hasError = true;
             }
             
             if (!password) {
+                passwordError.textContent = '请输入密码';
                 passwordError.style.display = 'block';
                 hasError = true;
             }
             
             if (!hasError) {
-                // 模拟登录成功
-                localStorage.setItem('username', username);
-                window.location.href = 'index.html';
+                try {
+                    const response = await fetch('http://localhost:8080/api/auth/login', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ username, password })
+                    });
+
+                    const data = await response.json();
+
+                    if (response.ok) {
+                        // 登录成功
+                        localStorage.setItem('token', data.token);
+                        localStorage.setItem('username', username);
+                        window.location.href = 'index.html';
+                    } else {
+                        // 登录失败
+                        const errorMessage = data.message || '用户名或密码错误';
+                        usernameError.textContent = errorMessage;
+                        usernameError.style.display = 'block';
+                    }
+                } catch (error) {
+                    console.error('登录请求失败:', error);
+                    usernameError.textContent = '登录服务暂时不可用，请稍后再试';
+                    usernameError.style.display = 'block';
+                }
+            }
+        });
+
+        registerForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('regUsername').value;
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('regConfirmPassword').value;
+            const usernameError = document.getElementById('regUsernameError');
+            const passwordError = document.getElementById('regPasswordError');
+            const confirmPasswordError = document.getElementById('regConfirmPasswordError');
+            
+            // 重置错误信息
+            usernameError.style.display = 'none';
+            passwordError.style.display = 'none';
+            confirmPasswordError.style.display = 'none';
+            
+            // 表单验证
+            let hasError = false;
+            
+            if (!username) {
+                usernameError.textContent = '请输入用户名';
+                usernameError.style.display = 'block';
+                hasError = true;
+            }
+            
+            if (!password) {
+                passwordError.textContent = '请输入密码';
+                passwordError.style.display = 'block';
+                hasError = true;
+            }
+
+            if (!confirmPassword) {
+                confirmPasswordError.textContent = '请确认密码';
+                confirmPasswordError.style.display = 'block';
+                hasError = true;
+            } else if (password !== confirmPassword) {
+                confirmPasswordError.textContent = '两次输入的密码不一致';
+                confirmPasswordError.style.display = 'block';
+                hasError = true;
+            }
+            
+            if (!hasError) {
+                try {
+                    const response = await fetch('http://localhost:8080/api/auth/register', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ username, password })
+                    });
+
+                    const data = await response.json();
+
+                    if (response.ok) {
+                        // 注册成功，自动登录
+                        localStorage.setItem('token', data.token);
+                        localStorage.setItem('username', username);
+                        window.location.href = 'index.html';
+                    } else {
+                        // 注册失败
+                        const errorMessage = data.message || '注册失败，请稍后再试';
+                        usernameError.textContent = errorMessage;
+                        usernameError.style.display = 'block';
+                    }
+                } catch (error) {
+                    console.error('注册请求失败:', error);
+                    usernameError.textContent = '注册服务暂时不可用，请稍后再试';
+                    usernameError.style.display = 'block';
+                }
             }
         });
     </script>
