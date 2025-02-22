@@ -308,37 +308,37 @@
             const username = document.getElementById('regUsername').value;
             const password = document.getElementById('regPassword').value;
             const confirmPassword = document.getElementById('regConfirmPassword').value;
-            const usernameError = document.getElementById('regUsernameError');
-            const passwordError = document.getElementById('regPasswordError');
-            const confirmPasswordError = document.getElementById('regConfirmPasswordError');
+            const regUsernameError = document.getElementById('regUsernameError');
+            const regPasswordError = document.getElementById('regPasswordError');
+            const regConfirmPasswordError = document.getElementById('regConfirmPasswordError');
             
             // 重置错误信息
-            usernameError.style.display = 'none';
-            passwordError.style.display = 'none';
-            confirmPasswordError.style.display = 'none';
+            regUsernameError.style.display = 'none';
+            regPasswordError.style.display = 'none';
+            regConfirmPasswordError.style.display = 'none';
             
-            // 简化的表单验证
+            // 表单验证
             let hasError = false;
             
             if (!username) {
-                usernameError.textContent = '请输入用户名';
-                usernameError.style.display = 'block';
+                regUsernameError.textContent = '请输入用户名';
+                regUsernameError.style.display = 'block';
                 hasError = true;
             }
             
             if (!password) {
-                passwordError.textContent = '请输入密码';
-                passwordError.style.display = 'block';
+                regPasswordError.textContent = '请输入密码';
+                regPasswordError.style.display = 'block';
                 hasError = true;
             }
-
+            
             if (!confirmPassword) {
-                confirmPasswordError.textContent = '请确认密码';
-                confirmPasswordError.style.display = 'block';
+                regConfirmPasswordError.textContent = '请确认密码';
+                regConfirmPasswordError.style.display = 'block';
                 hasError = true;
             } else if (password !== confirmPassword) {
-                confirmPasswordError.textContent = '两次输入的密码不一致';
-                confirmPasswordError.style.display = 'block';
+                regConfirmPasswordError.textContent = '两次输入的密码不一致';
+                regConfirmPasswordError.style.display = 'block';
                 hasError = true;
             }
             
@@ -355,24 +355,43 @@
                     const data = await response.json();
 
                     if (response.ok) {
-                        // 注册成功
-                        alert('注册成功！请登录您的账号。');
-                        // 清空表单
-                        registerForm.reset();
-                        // 切换到登录表单
-                        registerForm.style.display = 'none';
-                        loginForm.style.display = 'flex';
+                        // 注册成功，自动登录
+                        const loginResponse = await fetch('http://localhost:8080/api/auth/login', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify({ username, password })
+                        });
+
+                        const loginData = await loginResponse.json();
+
+                        if (loginResponse.ok) {
+                            localStorage.setItem('token', loginData.token);
+                            localStorage.setItem('username', username);
+                            window.location.href = 'index.html';
+                        }
                     } else {
                         // 注册失败
                         const errorMessage = data.message || '注册失败，请稍后再试';
-                        usernameError.textContent = errorMessage;
-                        usernameError.style.display = 'block';
+                        regUsernameError.textContent = errorMessage;
+                        regUsernameError.style.display = 'block';
                     }
                 } catch (error) {
                     console.error('注册请求失败:', error);
-                    usernameError.textContent = '注册服务暂时不可用，请稍后再试';
-                    usernameError.style.display = 'block';
+                    regUsernameError.textContent = '注册服务暂时不可用，请稍后再试';
+                    regUsernameError.style.display = 'block';
                 }
+            }
+        });
+
+        // 检查登录状态
+        window.addEventListener('load', function() {
+            const token = localStorage.getItem('token');
+            const username = localStorage.getItem('username');
+            
+            if (token && username) {
+                window.location.href = 'index.html';
             }
         });
     </script>
